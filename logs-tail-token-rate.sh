@@ -3,5 +3,4 @@
 
 set -xe
 
-docker logs -f ollama-agent 2>&1 | grep n_gen
-
+docker logs -f ollama-agent 2>&1 | grep -o 'n_gen.*'
