@@ -27,4 +27,3 @@ Do not deliberate out loud, self-correct recursively, or output phrases like 'Wa
 
 Ensure strict adherence to literal strings. Do not substitute hyphens (-) with underscores (_) or any other characters during interpretation, especially in file paths and identifiers. Use exactly what is provided in quotes.
 """
-
