@@ -1,6 +1,14 @@
 #!/bin/bash 
 # show only the token generation rates
 
-set -xe
+cd "$(dirname $0)"
 
-docker logs -f ollama-agent 2>&1 | grep -o 'n_gen.*'
+while true; do
+        
+    docker logs ollama-agent 2>&1 | grep -o 'n_gen.*' | tail -1
+    bash ollama.sh ps 2>/dev/null | grep -v NAME
+
+    sleep 5
+
+done
+
