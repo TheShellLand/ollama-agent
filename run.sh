@@ -10,8 +10,9 @@ OLLAMA_CONTEXT_LENGTH_GEMMA=262144
 OLLAMA_CONTEXT_LENGTH_GEMMA_11GB=36854
 OLLAMA_CONTEXT_LENGTH_GEMMA_12GB=69632
 
-OLLAMA_CONTEXT_LENGTH=50000
+OLLAMA_CONTEXT_LENGTH=20000
 
+OLLAMA_KEEP_ALIVE=-1
 OLLAMA_HOST="0.0.0.0"
 GPU="None"
 
@@ -30,6 +31,7 @@ docker run -d \
   -v ollama:/root/.ollama \
   -p 11434:11434 \
   -e OLLAMA_HOST=$OLLAMA_HOST \
+  -e OLLAMA_KEEP_ALIVE=$OLLAMA_KEEP_ALIVE \
   -e OLLAMA_CONTEXT_LENGTH=$OLLAMA_CONTEXT_LENGTH \
   $image >/dev/null || GPU="false"
 
@@ -42,16 +44,17 @@ if [[ $GPU == "false" ]]; then
     -v ollama:/root/.ollama \
     -p 11434:11434 \
     -e OLLAMA_HOST=$OLLAMA_HOST \
+    -e OLLAMA_KEEP_ALIVE=$OLLAMA_KEEP_ALIVE \
     -e OLLAMA_CONTEXT_LENGTH=$OLLAMA_CONTEXT_LENGTH \
     $image >/dev/null
 fi 
 
 # it sometimes takes a few seconds for ollama to start up
-sleep 5
+#sleep 5
 
-docker exec $container ollama pull gemma4:12b
-docker exec $container ollama pull gemma4:12b
-docker exec $container ollama pull gemma4:26b
+#docker exec $container ollama pull gemma4:12b
+#docker exec $container ollama pull gemma4:12b
+#docker exec $container ollama pull gemma4:26b
 #docker exec $container ollama pull deepseek-r1:14b
 #docker exec $container ollama pull qwen2.5:14b
 #docker exec $container ollama pull embeddinggemma-2
