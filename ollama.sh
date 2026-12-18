@@ -5,4 +5,4 @@ name="ollama-agent"
 
 set -xe
 
-docker exec -it $name ollama "$@"
+docker exec $name ollama "$@"
