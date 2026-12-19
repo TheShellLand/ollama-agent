@@ -3,5 +3,5 @@
 
 set -xe
 
-docker logs ollama-agent
+docker logs ollama-agent 2>&1
 
